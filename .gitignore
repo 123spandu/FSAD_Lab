@@ -1,0 +1,38 @@
+# Dependencies & build artifacts
+node_modules/
+build/
+dist/
+coverage/
+
+# Logs, env & OS files
+*.log
+.env*
+.DS_Store
+Thumbs.db
+
+# Package manifests & lockfiles
+package.json
+package-lock.json
+
+# Styling & CRA boilerplate / static assets
+*.css
+*.svg
+*.ico
+*.png
+public/
+App.test.js
+reportWebVitals.js
+setupTests.js
+Prgm*/.gitignore
+Prgm9/prgm9b/.gitignore
+
+# Unmodified CRA template files
+Prgm3/src/App.js
+Prgm4/src/App.js
+Prgm5/src/App.js
+Prgm3/README.md
+Prgm4/README.md
+Prgm5/README.md
+Prgm6/README.md
+Prgm9/prgm9b/README.md
+Prgm10/README.md
