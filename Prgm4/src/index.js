@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import StudentListTable from './Student'
+import './index.css';
+import StudentListTable from './Student';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -8,4 +9,3 @@ root.render(
     <StudentListTable />
   </React.StrictMode>
 );
-

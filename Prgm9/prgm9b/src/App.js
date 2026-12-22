@@ -68,7 +68,7 @@ function App() {
               <td>{emp.email}</td>
               <td>
                 <button onClick={() => handleEdit(emp)}>Edit</button>
-                <button onClick={() => handleDelete(emp.id)}>Delete</button>
+                <button className="delete" onClick={() => handleDelete(emp.id)}>Delete</button>
               </td>
             </tr>
           ))}

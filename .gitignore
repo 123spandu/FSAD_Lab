@@ -15,7 +15,6 @@ package.json
 package-lock.json
 
 # Styling & CRA boilerplate / static assets
-*.css
 *.svg
 *.ico
 *.png

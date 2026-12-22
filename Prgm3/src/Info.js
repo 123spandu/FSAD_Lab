@@ -1,11 +1,13 @@
 import React from "react";
+
 class Info extends React.Component {
     render() {
         return (
-            <div >
-                <div >Name : Prabhava</div><br />
-                <div >Age : 24</div><br />
-                <div >Phone No : 9876543210</div><br />
+            <div className="info">
+                <h2>Personal Information</h2>
+                <p><strong>Name :</strong> Prabhava</p>
+                <p><strong>Age :</strong> 24</p>
+                <p><strong>Phone No :</strong> 9876543210</p>
             </div>
         );
     }

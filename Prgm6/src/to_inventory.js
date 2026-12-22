@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
-function Display_Inventory() {
+function DisplayInventory() {
     const [res, setres] = useState([]);
 
     const resp = async () => {
@@ -12,18 +12,21 @@ function Display_Inventory() {
     useEffect(() => { resp(); }, []);
 
     return (
-        <div>
+        <div className="card">
             <h1>Inventory Management</h1>
-            <table border="1">
-                <tbody>
+            <table>
+                <thead>
                     <tr>
                         <th>ID</th><th>Name</th><th>Qty</th><th>Price</th>
                     </tr>
+                </thead>
+                <tbody>
                     {res.map(item => (
                         <tr key={item.id}>
                             <td>{item.id}</td>
                             <td>{item.prodname}</td>
-                            <td>{item.qty}</td>
+                            {/* quantity below 5 is shown in red */}
+                            <td className={item.qty < 5 ? "low-stock" : ""}>{item.qty}</td>
                             <td>{item.price}</td>
                         </tr>
                     ))}
@@ -46,15 +49,27 @@ function AddInventory() {
     };
 
     return (
-        <div>
+        <div className="card">
             <h1>Add Inventory</h1>
-            ID: <input type="number" onChange={e => setId(e.target.value)} /><br />
-            Name: <input onChange={e => setName(e.target.value)} /><br />
-            Qty: <input type="number" onChange={e => setQty(e.target.value)} /><br />
-            Price: <input type="number" onChange={e => setPrice(e.target.value)} /><br />
+            <div className="form-row">
+                <label>ID</label>
+                <input type="number" onChange={e => setId(e.target.value)} />
+            </div>
+            <div className="form-row">
+                <label>Name</label>
+                <input onChange={e => setName(e.target.value)} />
+            </div>
+            <div className="form-row">
+                <label>Qty</label>
+                <input type="number" onChange={e => setQty(e.target.value)} />
+            </div>
+            <div className="form-row">
+                <label>Price</label>
+                <input type="number" onChange={e => setPrice(e.target.value)} />
+            </div>
             <button onClick={SubmitEvent}>Submit</button>
         </div>
     );
 }
 
-export { Display_Inventory, AddInventory };
+export { DisplayInventory, AddInventory };

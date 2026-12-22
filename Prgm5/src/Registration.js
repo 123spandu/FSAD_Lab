@@ -44,15 +44,18 @@ class RegistrationForm extends React.Component {
         const { name, email, password, errors } = this.state;
 
         return (
-            <div>
-                <h1>Registration form for USER Input:</h1>
-                <form onSubmit={this.handleSubmit}>
-                    <input name="name" placeholder="Name" value={name} onChange={this.handleChange} />
-                    <div>{errors.name}</div>
-                    <input name="email" placeholder="Email" value={email} onChange={this.handleChange} />
-                    <div>{errors.email}</div>
-                    <input name="password" type="password" placeholder="Password" value={password} onChange={this.handleChange} />
-                    <div>{errors.password}</div>
+            <div className="card">
+                <h1>Registration Form</h1>
+                <form onSubmit={this.handleSubmit} noValidate>
+                    <input name="name" placeholder="Name" value={name} onChange={this.handleChange}
+                        className={errors.name ? "invalid" : ""} />
+                    <div className="error">{errors.name}</div>
+                    <input name="email" placeholder="Email" value={email} onChange={this.handleChange}
+                        className={errors.email ? "invalid" : ""} />
+                    <div className="error">{errors.email}</div>
+                    <input name="password" type="password" placeholder="Password" value={password} onChange={this.handleChange}
+                        className={errors.password ? "invalid" : ""} />
+                    <div className="error">{errors.password}</div>
                     <button type="submit">Register</button>
                 </form>
             </div>

@@ -11,11 +11,14 @@ app.get('/submit-get', (req, res) => {
     const semester = req.query.semester;
 
     res.send(`
+    <link rel="stylesheet" href="/style.css">
+    <div class="card result">
     <h2>GET Method</h2>
     <p>Name: <b>${name}</b></p>
     <p>Branch: <u>${branch}</u></p>
     <p>Semester: ${semester}</p>
     <a href="/">Go Back</a>
+    </div>
   `);
 });
 
@@ -25,11 +28,14 @@ app.post('/submit-post', (req, res) => {
     const semester = req.body.semester;
 
     res.send(`
+    <link rel="stylesheet" href="/style.css">
+    <div class="card result">
     <h2>POST Method</h2>
     <p>Name: <b>${name}</b></p>
     <p>Branch: <u>${branch}</u></p>
     <p>Semester: ${semester}</p>
     <a href="/">Go Back</a>
+    </div>
   `);
 });
 

@@ -5,18 +5,21 @@ class EdTable extends React.Component {
         const education = [
             { id: 1, name: "MES", place: "Bengaluru", class: "10th" },
             { id: 2, name: "SJC", place: "Bengaluru", class: "UG" },
-        ]
+        ];
 
         const edudetails = education.map(educ =>
-            <EdRow id={educ.id}
+            <EdRow key={educ.id}
+                id={educ.id}
                 name={educ.name}
                 place={educ.place}
                 stddeg={educ.class}
             />);
 
         return (
-            <table border="1">
-                <tr><th>Id</th><th>Name</th><th>Place</th><th>Education</th></tr>
+            <table>
+                <thead>
+                    <tr><th>Id</th><th>Name</th><th>Place</th><th>Education</th></tr>
+                </thead>
                 <tbody>
                     {edudetails}
                 </tbody>
@@ -42,6 +45,7 @@ class Education extends React.Component {
     render() {
         return (
             <section>
+                <h2>Education Details</h2>
                 <EdTable />
             </section>
         );

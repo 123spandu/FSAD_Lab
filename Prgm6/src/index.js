@@ -1,11 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { Display_Inventory, AddInventory } from './to_inventory';
+import './index.css';
+import App from './App';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <Display_Inventory />
-    <AddInventory />
+    <App />
   </React.StrictMode>
 );
